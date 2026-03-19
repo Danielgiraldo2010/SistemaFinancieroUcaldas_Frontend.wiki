@@ -1,9 +1,9 @@
-Welcome to the SistemaFinancieroUcaldas_Frontend wiki!
-# 💰 Sistema Financiero Ucaldas – Frontend
+# 💰 SAPFIAI – Frontend
 
-![React](https://img.shields.io/badge/React-18.x-61DAFB)
+![Next.js](https://img.shields.io/badge/Next.js-16-black)
+![React](https://img.shields.io/badge/React-19-61DAFB)
 ![TypeScript](https://img.shields.io/badge/TypeScript-5.x-3178C6)
-![Vite](https://img.shields.io/badge/Vite-5.x-646CFF)
+![Tailwind](https://img.shields.io/badge/TailwindCSS-3-38B2AC)
 ![Vercel](https://img.shields.io/badge/Deploy-Vercel-black)
 ![License](https://img.shields.io/badge/license-MIT-blue.svg)
 
@@ -11,15 +11,18 @@ Welcome to the SistemaFinancieroUcaldas_Frontend wiki!
 
 ## 📋 Descripción
 
-El **Sistema Financiero Ucaldas – Frontend** es una aplicación SPA desarrollada con **React + TypeScript + Vite**, diseñada para consumir una API construida con **ASP.NET Core 8 bajo Clean Architecture**.
+El **SAPFIAI – Frontend** es una aplicación web moderna construida con **Next.js 16 + React 19 + TypeScript**, diseñada para la gestión financiera, presupuestal y de seguridad del sistema institucional.
 
-El proyecto sigue principios modernos de desarrollo frontend:
+El proyecto adopta prácticas modernas de desarrollo frontend:
 
-- Arquitectura modular por features  
+- Arquitectura modular por funcionalidades  
+- Uso de App Router (Next.js)  
+- Renderizado híbrido (SSR / CSR)  
+- Estado global centralizado  
 - Separación de responsabilidades  
-- Tipado estricto con TypeScript  
 - Escalabilidad y mantenibilidad  
-- Buenas prácticas de desarrollo  
+
+El sistema consume servicios backend mediante un cliente HTTP propio y una ruta segura en Next.js que controla acceso mediante validaciones y allowlist de endpoints.
 
 Actualmente el proyecto está desplegado en **Vercel** para entorno de producción.
 
@@ -28,21 +31,23 @@ Actualmente el proyecto está desplegado en **Vercel** para entorno de producci�
 ## 🌍 Demo en Producción
 
 ```
-https://sistema-financiero-ucaldas-frontend.vercel.app
+https://sapfiai-frontend.vercel.app
 ```
 
 ---
 
 ## ✨ Características
 
-- ⚛️ Arquitectura modular por funcionalidades  
-- 🔐 Sistema de autenticación con protección de rutas  
-- 📊 Dashboard financiero interactivo  
-- 🌐 Consumo de API REST (.NET 8 Backend)  
-- 🧩 Componentes reutilizables  
-- 🧠 Tipado fuerte con TypeScript  
-- 🔎 ESLint configurado  
-- 🚀 Optimización con Vite  
+- ⚡ Arquitectura modular basada en App Router  
+- 🔐 Autenticación con JWT + verificación 2FA  
+- 🛡️ Protección de rutas con guards  
+- 📊 Dashboard interactivo con onboarding guiado  
+- 💰 Módulo de gestión presupuestal con exportación PDF  
+- 🔎 Módulo de auditoría y seguridad  
+- 🌐 Integración segura con backend vía API Routes  
+- 🧠 Estado global con Zustand  
+- 🎨 UI moderna con Tailwind + Lucide Icons  
+- 📈 Visualización de datos con Recharts  
 - ☁️ Despliegue automático en Vercel  
 
 ---
@@ -51,12 +56,16 @@ https://sistema-financiero-ucaldas-frontend.vercel.app
 
 | Tecnología | Uso |
 |------------|------|
-| React 18 | Librería de UI |
+| Next.js 16 | Framework fullstack (App Router) |
+| React 19 | Librería de UI |
 | TypeScript 5 | Tipado estático |
-| Vite 5 | Bundler y Dev Server |
-| React Router | Manejo de rutas |
-| Axios / Fetch | Consumo de API |
-| ESLint | Calidad de código |
+| Tailwind CSS | Estilizado |
+| Zustand | Manejo de estado global |
+| Axios | Cliente HTTP |
+| React Hook Form + Zod | Formularios y validaciones |
+| Recharts | Gráficas |
+| jsPDF + jspdf-autotable | Exportación de reportes |
+| Lucide React | Iconografía |
 | Vercel | Hosting y despliegue |
 
 ---
@@ -64,38 +73,59 @@ https://sistema-financiero-ucaldas-frontend.vercel.app
 ## 🏗️ Estructura del Proyecto
 
 ```
-SistemaFinancieroUcaldas_Frontend/
+SAPFIAI_Frontend/
 ├── src/
-│   ├── core/               # Configuración global, providers y rutas
-│   ├── features/
-│   │   ├── auth/           # Login y manejo de sesión
-│   │   └── dashboard/      # Vista principal financiera
-│   ├── components/         # Componentes reutilizables
-│   ├── services/           # Comunicación con API
-│   ├── types/              # Interfaces y tipos TypeScript
-│   └── App.tsx
-├── public/
-└── vite.config.ts
+│   ├── app/                # Rutas, layouts y páginas (App Router)
+│   ├── components/         # Componentes reutilizables de UI
+│   ├── config/             # Configuración de entorno y endpoints
+│   ├── core/               # Tipos, contratos y constantes
+│   ├── lib/                # Cliente API y utilidades
+│   ├── services/           # Servicios por módulo
+│   ├── store/              # Estado global (Zustand)
+│   ├── guards/             # Protección de rutas
+│   └── ...
 ```
 
 ---
 
 ## 🔐 Módulo de Autenticación
 
-- Formulario de login  
-- Validaciones de campos  
-- Manejo de token JWT  
-- Protección de rutas privadas  
-- Interceptores para requests autenticadas  
+- Login seguro con JWT  
+- Recuperación de contraseña  
+- Verificación en dos pasos (2FA)  
+- Guards para rutas públicas y privadas  
+- Manejo centralizado de sesión  
+- Interceptación de requests autenticadas  
+- Integración con API Routes seguras  
 
 ---
 
 ## 📊 Módulo Dashboard
 
-- Visualización de métricas financieras  
-- Integración con endpoints protegidos  
-- Componentes preparados para gráficos  
-- Estructura escalable para reportes y estadísticas  
+- Visualización del estado del sistema  
+- Información de sesión del usuario  
+- Acceso rápido a módulos principales  
+- Onboarding guiado para nuevos usuarios  
+- Uso de iconografía moderna (Lucide)  
+
+---
+
+## 💰 Módulo de Presupuesto
+
+- Gestión presupuestal en frontend  
+- Visualización de KPIs financieros  
+- Gráficas interactivas (Recharts)  
+- Exportación de reportes en PDF  
+- Componentes especializados y reutilizables  
+
+---
+
+## 🛡️ Módulo de Seguridad y Auditoría
+
+- Visualización de logs de auditoría  
+- Control de trazabilidad del sistema  
+- Interfaces enfocadas en monitoreo  
+- Gestión de eventos de seguridad  
 
 ---
 
@@ -104,13 +134,13 @@ SistemaFinancieroUcaldas_Frontend/
 ### 1️⃣ Clonar el repositorio
 
 ```bash
-git clone https://github.com/Danielgiraldo2010/SistemaFinancieroUcaldas_Frontend.git
+git clone https://github.com/Danielgiraldo2010/SAPFIAI_Frontend.git
 ```
 
 ### 2️⃣ Entrar al proyecto
 
 ```bash
-cd SistemaFinancieroUcaldas_Frontend
+cd SAPFIAI_Frontend
 ```
 
 ### 3️⃣ Instalar dependencias
@@ -128,29 +158,35 @@ npm run dev
 Aplicación disponible en:
 
 ```
-http://localhost:5173
+http://localhost:3000
 ```
 
 ---
 
 ## ⚙️ Variables de Entorno
 
-Crear un archivo `.env` en la raíz del proyecto:
+Crear un archivo `.env.local` en la raíz del proyecto:
 
 ```
-VITE_API_BASE_URL=https://localhost:5001/api
+NEXT_PUBLIC_BACKEND_URL=https://localhost:5001/api
+```
+
+Acceso desde el código:
+
+```ts
+process.env.NEXT_PUBLIC_BACKEND_URL
+```
+
+Configuración centralizada en:
+
+```
+src/config
 ```
 
 En producción (Vercel), configurar la variable desde:
 
 ```
 Project Settings → Environment Variables
-```
-
-Acceso desde el código:
-
-```ts
-import.meta.env.VITE_API_BASE_URL
 ```
 
 ---
@@ -161,48 +197,53 @@ El proyecto está configurado para despliegue automático conectado al repositor
 
 Configuración utilizada:
 
-- Framework: Vite  
+- Framework: Next.js  
 - Build Command:
 
 ```bash
 npm run build
 ```
 
-- Output Directory:
-
-```
-dist
-```
+- Output: gestionado automáticamente por Next.js  
 
 Cada push a la rama `main` genera un nuevo despliegue automático en Vercel.
+
+---
+
+## 🔄 Integración con Backend
+
+El frontend se integra mediante:
+
+- Cliente HTTP centralizado (Axios)  
+- API Route segura en Next.js:
+
+```
+src/app/api/backend/[[...path]]/route.ts
+```
+
+Esta capa permite:
+
+- Validación de origen  
+- Allowlist de endpoints  
+- Encapsulamiento de llamadas al backend  
+
+Backend esperado:
+
+- ASP.NET Core  
+- Clean Architecture  
+- CQRS + MediatR  
+- Autenticación JWT  
+- Endpoints protegidos  
 
 ---
 
 ## 🌿 Estrategia de Ramas
 
 - `main` → Rama estable  
-- `feat/login` → Desarrollo del módulo de autenticación  
-- `feat/dashboard` → Desarrollo del dashboard financiero  
-
-Cada funcionalidad se desarrolla en ramas independientes y se integra mediante Pull Request.
-
----
-
-## 🔄 Integración con Backend
-
-El frontend está diseñado para integrarse con un backend desarrollado bajo:
-
-- ASP.NET Core 8  
-- Clean Architecture  
-- Entity Framework Core  
-- CQRS + MediatR  
-- Endpoints protegidos con autenticación  
-
-Se mantiene una separación clara entre:
-
-- UI  
-- Lógica de presentación  
-- Servicios de infraestructura (API)  
+- `feat/auth` → Autenticación y seguridad  
+- `feat/dashboard` → Dashboard  
+- `feat/budget` → Módulo presupuestal  
+- `feat/security` → Auditoría y seguridad  
 
 ---
 
@@ -212,16 +253,10 @@ Se mantiene una separación clara entre:
 npm run build
 ```
 
-Se genera la carpeta:
-
-```
-/dist
-```
-
-Para previsualizar el build:
+Ejecutar en producción:
 
 ```bash
-npm run preview
+npm run start
 ```
 
 ---
@@ -229,3 +264,5 @@ npm run preview
 ## 📄 Licencia
 
 Proyecto bajo licencia MIT.
+
+---
